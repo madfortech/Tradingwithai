@@ -10,6 +10,8 @@ use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\Admin\AiProviderSettingController;
+use App\Http\Controllers\PythonAuthController;
 
 use App\Models\Post;
 
@@ -143,6 +145,13 @@ Route::middleware(['auth', 'role:Admin'])->group(function () {
     // Update Plans
     Route::put('/plans/{plan}', [PlanController::class, 'update'])
         ->name('plans.update');
+
+    // AI Provider Settings
+    Route::get('/admin/ai-provider-settings', [AiProviderSettingController::class, 'index'])
+        ->name('admin.ai-provider-settings');
+
+    Route::put('/admin/ai-provider-settings', [AiProviderSettingController::class, 'update'])
+        ->name('admin.ai-provider-settings.update');
 });
 
 // Invoice routes
@@ -204,6 +213,14 @@ Route::get('/refund-policy', function () {
     return view('refund-policy', compact('page'));
 })->name('refund-policy');
 
+Route::get('/change-log', function () {
+    $page = \App\Models\Page::where('slug', 'change-log')
+        ->where('is_published', true)
+        ->firstOrFail();
+
+    return view('change-log', compact('page'));
+})->name('change-log');
+
 // Blog Routes
 Route::get('/posts', function () {
     $posts = Post::all();
@@ -221,6 +238,16 @@ Route::post('/stripe/webhook', [StripeWebhookController::class, 'handleWebhook']
     ->withoutMiddleware([
         \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class,
     ]);
+
+
+Route::middleware(['auth', 'verified'])->group(function () {
+
+    Route::get(
+        '/python-auth/authorize',
+        [PythonAuthController::class, 'authorize']
+    )->name('python-auth.authorize');
+
+});
 
 require __DIR__.'/api.php';
 require __DIR__.'/mobile.php';

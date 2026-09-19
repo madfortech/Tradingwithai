@@ -113,6 +113,12 @@
                                     Refund Policy
                                 </flux:link> 
                             </li>
+
+                            <li>
+                                <flux:link href="{{route('change-log')}}">
+                                    Change Log
+                                </flux:link> 
+                            </li>
                             
                             <li>
                                 <flux:link href="mailto:support@tradewithai.co.in" class="hover:underline">

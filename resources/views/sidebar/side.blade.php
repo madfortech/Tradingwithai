@@ -28,33 +28,44 @@
             </flux:sidebar.group>
             <!-- Billing History -->
 
+            @role('Admin')
             <!-- Legal -->
-            <flux:sidebar.group expandable heading="Legal" class="grid">
-               
-                <flux:sidebar.item
-                    href="{{ route('pages.editor', 'privacy-policy') }}"
-                    icon="shield-check"
-                >
-                    Privacy Policy
-                </flux:sidebar.item>
+                <flux:sidebar.group expandable heading="Legal" class="grid">
+                
+                    <flux:sidebar.item
+                        href="{{ route('pages.editor', 'privacy-policy') }}"
+                        icon="shield-check"
+                    >
+                        Privacy Policy
+                    </flux:sidebar.item>
 
-                <flux:sidebar.item
-                    href="{{ route('pages.editor', ['slug' => 'terms-and-conditions']) }}"
-                    icon="clipboard-document-list"
-                >
-                    Terms & Conditions
-                </flux:sidebar.item>
+                    <flux:sidebar.item
+                        href="{{ route('pages.editor', ['slug' => 'terms-and-conditions']) }}"
+                        icon="clipboard-document-list"
+                    >
+                        Terms & Conditions
+                    </flux:sidebar.item>
 
-                <flux:sidebar.item
-                    href="{{ route('pages.editor', ['slug' => 'refund-policy']) }}"
-                    icon="arrow-uturn-left"
-                >
-                    Refund Policy
-                </flux:sidebar.item>
+                    <flux:sidebar.item
+                        href="{{ route('pages.editor', ['slug' => 'refund-policy']) }}"
+                        icon="arrow-uturn-left"
+                    >
+                        Refund Policy
+                    </flux:sidebar.item>
+                    
 
-               
-            </flux:sidebar.group>
+                    <flux:sidebar.item
+                        href="{{ route('pages.editor', ['slug' => 'change-log']) }}"
+                        icon="arrow-uturn-left"
+                    >
+                        Change Log
+                    </flux:sidebar.item>
+                
+                </flux:sidebar.group>
             <!-- Legal -->
+
+
+            @endrole
 
             <!-- Add Posts -->
             @role('Admin')
@@ -62,6 +73,15 @@
                 <flux:sidebar.item href="{{ route('add-new-post') }}" icon="clipboard-document-list">
                     Add New Post
                 </flux:sidebar.item>
+                 
+            </flux:sidebar.group>
+
+            <flux:sidebar.group expandable heading="AI" class="grid">
+               
+                <flux:sidebar.item href="{{ route('admin.ai-provider-settings') }}" icon="plus">
+                    AI Provider Settings
+                </flux:sidebar.item>
+                
             </flux:sidebar.group>
             @endrole
             <!-- Add Posts -->

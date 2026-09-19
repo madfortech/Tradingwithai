@@ -1,9 +1,5 @@
 <x-app-layout>
-    
-   
-
     <flux:main>
-        
         <div class=" px-4 sm:px-6 lg:px-8">
             <flux:heading size="xl" level="1">Posts</flux:heading>
            
@@ -57,6 +53,4 @@
             </div>
         </div>
     </flux:main>
-
-  
 </x-app-layout>

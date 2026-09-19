@@ -39,5 +39,8 @@ return [
         'key' => env('STRIPE_KEY'),
         'secret' => env('STRIPE_SECRET'),
     ],
-
+    
+    'python' => [
+        'internal_token' => env('PYTHON_INTERNAL_TOKEN'),
+    ],
 ];

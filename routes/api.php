@@ -1,7 +1,17 @@
 <?php
 
 use App\Models\Page;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PythonAuthController;
+use App\Http\Controllers\HoldRecordController;
+use App\Http\Controllers\Api\GapRecordController;
+use App\Http\Controllers\Admin\AiProviderSettingController;
+/*
+|--------------------------------------------------------------------------
+| Public Legal Pages
+|--------------------------------------------------------------------------
+*/
 
 Route::get('/pages/{slug}', function ($slug) {
 
@@ -25,3 +35,71 @@ Route::get('/pages/{slug}', function ($slug) {
         ],
     ]);
 });
+
+
+/*
+|--------------------------------------------------------------------------
+| Python Authentication
+|--------------------------------------------------------------------------
+*/
+
+// One-time code exchange
+Route::post(
+    '/auth/exchange',
+    [PythonAuthController::class, 'exchange']
+);
+
+
+// Verify Python API authentication
+Route::middleware('authenticate.api.key')->get(
+    '/auth/me',
+    function (Request $request) {
+
+        $user = $request->get('apiUser');
+
+        if (!$user) {
+            return response()->json([
+                'status' => false,
+                'authenticated' => false,
+            ], 401);
+        }
+
+        return response()->json([
+            'status' => true,
+            'authenticated' => true,
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+            ],
+        ]);
+    }
+);
+
+
+/*
+|--------------------------------------------------------------------------
+| AI Provider Settings
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('authenticate.api.key')->get(
+    '/ai/provider-settings',
+    [AiProviderSettingController::class, 'apiSettings']
+);
+
+Route::middleware(\App\Http\Middleware\PythonInternalToken::class)->get(
+    '/ai/python-settings',
+    [AiProviderSettingController::class, 'pythonSettings']
+);
+
+Route::get('/hold-records', [HoldRecordController::class, 'index']);
+Route::post('/hold-records', [HoldRecordController::class, 'store']);
+Route::get('/hold-records/{holdRecord}', [HoldRecordController::class, 'show']);
+Route::put('/hold-records/{holdRecord}', [HoldRecordController::class, 'update']);
+
+
+Route::get('/gap-records', [GapRecordController::class, 'index']);
+Route::post('/gap-records', [GapRecordController::class, 'store']);
+Route::get('/gap-records/{gapRecord}', [GapRecordController::class, 'show']);
+Route::put('/gap-records/{gapRecord}', [GapRecordController::class, 'update']);
