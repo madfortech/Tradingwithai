@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\AiProviderSettingController;
 use App\Http\Controllers\PythonAuthController;
+use App\Http\Controllers\PaperTradingController;
+use App\Http\Controllers\ScalpingController;
 
 use App\Models\Post;
 
@@ -50,7 +52,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware(['auth', 'verified'])
         ->name('unique-key.regenerate');
 
+    // Paper Trading
+    Route::get('/paper-trading', [PaperTradingController::class, 'view'])
+        ->name('paper-trading.index');
+
+    
+    Route::get('/scalping', [ScalpingController::class, 'index'])
+        ->name('scalping.index');
+
 });
+
+
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
@@ -249,6 +261,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 });
 
-require __DIR__.'/api.php';
-require __DIR__.'/mobile.php';
+
 

@@ -31,13 +31,13 @@
 
                 <!-- Api -->
                 <flux:field>
-                    <flux:label>OpenRouter API Key</flux:label>
+                    <flux:label>Provider API Key</flux:label>
 
                     <flux:input
                         type="password"
                         name="api_key"
                         value="{{ old('api_key') }}"
-                        placeholder="Enter OpenRouter API Key"
+                        placeholder="Enter Provider API Key"
                     />
 
                     <flux:error name="api_key" />
@@ -47,11 +47,22 @@
                 <flux:field>
                     <flux:label>Provider</flux:label>
 
-                    <flux:input
-                        name="provider"
-                        value="{{ old('provider', $setting?->provider ?? 'openrouter') }}"
-                        readonly
-                    />
+                    <select name="provider" class="w-full rounded-lg border px-3 py-2">
+                        @foreach([
+                            'openai' => 'OpenAI',
+                            'anthropic' => 'Anthropic',
+                            'groq' => 'Groq',
+                            'openrouter' => 'OpenRouter',
+                            'nvidia' => 'NVIDIA',
+                        ] as $value => $label)
+                            <option
+                                value="{{ $value }}"
+                                @selected(old('provider', strtolower($setting?->provider ?? 'provider')) === $value)
+                            >
+                                {{ $label }}
+                            </option>
+                        @endforeach
+                    </select>
 
                     <flux:error name="provider" />
                 </flux:field>

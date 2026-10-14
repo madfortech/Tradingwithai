@@ -94,6 +94,19 @@
             <flux:sidebar.item icon="cog-6-tooth" href="{{ route('profile.edit') }}">Settings</flux:sidebar.item>
         </flux:sidebar.nav>
 
+        <flux:sidebar.nav>
+            <flux:sidebar.item icon="cog-6-tooth" href="{{ route('paper-trading.index') }}">Paper Trading</flux:sidebar.item>
+        </flux:sidebar.nav>
+
+        <flux:sidebar.nav>
+            <flux:sidebar.item
+                icon="chart-bar"
+                href="{{ route('scalping.index') }}"
+            >
+                Scalping
+            </flux:sidebar.item>
+        </flux:sidebar.nav>
+
         <flux:dropdown position="top" align="start" class="max-lg:hidden">
             <flux:sidebar.profile name="{{ Auth::user()->name }}" />
 

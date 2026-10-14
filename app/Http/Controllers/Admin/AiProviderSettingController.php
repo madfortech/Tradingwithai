@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AiProviderSetting;
 use Illuminate\Http\Request;
-
+use Illuminate\Validation\Rule;
 class AiProviderSettingController extends Controller
 {
     public function index()
@@ -17,13 +17,25 @@ class AiProviderSettingController extends Controller
 
     public function update(Request $request)
     {
+        
+
         $validated = $request->validate([
-            'provider' => ['required', 'string', 'max:100'],
-            'api_key' => ['required', 'string', 'max:1000'],
+            'provider' => [
+                'required',
+                'string',
+                Rule::in([
+                    'openai',
+                    'anthropic',
+                    'groq',
+                    'openrouter',
+                    'nvidia',
+                ]),
+            ],
+            'api_key' => ['nullable', 'string', 'max:1000'],
             'model' => ['required', 'string', 'max:255'],
             'temperature' => ['required', 'numeric', 'min:0', 'max:2'],
             'max_tokens' => ['required', 'integer', 'min:1'],
-            'is_active' => ['required', 'boolean'],
+            'is_active' => ['nullable', 'boolean'],
         ]);
 
         $setting = AiProviderSetting::first();

@@ -7,6 +7,9 @@ use App\Http\Controllers\PythonAuthController;
 use App\Http\Controllers\HoldRecordController;
 use App\Http\Controllers\Api\GapRecordController;
 use App\Http\Controllers\Admin\AiProviderSettingController;
+use App\Http\Controllers\PaperTradingController;
+use App\Http\Controllers\ScalpingController;
+use App\Http\Controllers\StrikeHoldController;
 /*
 |--------------------------------------------------------------------------
 | Public Legal Pages
@@ -76,6 +79,11 @@ Route::middleware('authenticate.api.key')->get(
     }
 );
 
+Route::middleware('authenticate.api.key')->get(
+    '/ai/provider-settings',
+    [AiProviderSettingController::class, 'apiSettings']
+);
+
 
 /*
 |--------------------------------------------------------------------------
@@ -103,3 +111,50 @@ Route::get('/gap-records', [GapRecordController::class, 'index']);
 Route::post('/gap-records', [GapRecordController::class, 'store']);
 Route::get('/gap-records/{gapRecord}', [GapRecordController::class, 'show']);
 Route::put('/gap-records/{gapRecord}', [GapRecordController::class, 'update']);
+
+Route::middleware('authenticate.api.key')->prefix('paper-trading')->group(function () {
+    Route::post('/buy', [PaperTradingController::class, 'buy']);
+    Route::post('/sell', [PaperTradingController::class, 'sell']);
+    Route::post('/exit', [PaperTradingController::class, 'exit']);
+    Route::get('/account', [PaperTradingController::class, 'account']);
+    Route::get('/orders', [PaperTradingController::class, 'orders']);
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| Scalping Routes
+|--------------------------------------------------------------------------
+*/
+
+
+Route::middleware('authenticate.api.key')
+    ->prefix('scalping')
+    ->group(function () {
+
+        Route::post('/', [ScalpingController::class, 'store']);
+
+        Route::patch('/{id}/result', [
+            ScalpingController::class,
+            'updateResult'
+        ]);
+
+});
+
+Route::post('/strikehold', [StrikeHoldController::class, 'store']);
+
+Route::patch('/strikehold/{id}/result', [
+    StrikeHoldController::class,
+    'updateResult'
+]);
+
+
+Route::get('/strikehold/active', [
+    StrikeHoldController::class,
+    'active'
+]);
+
+Route::get('/strikehold', [
+    StrikeHoldController::class,
+    'index'
+]);
